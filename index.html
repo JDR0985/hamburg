@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamburg Reisebegleiter</title>
+<meta name="claude:search" content="Persönlicher Reisebegleiter für ein Kulturwochenende in Hamburg, optimiert fürs Smartphone. Enthält eine Auswahl von vier Museen, einen Wochenendplan mit Uhrzeiten, einen Wegweiser mit Verbindungen und Kartenlinks sowie wichtige Adressen und Telefonnummern. Gestaltet wie ein kleines Reiseheft mit Hafen-Skyline bei Sonnenuntergang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm gift: calm, clear, big targets for parents on a phone
+   IDEA a pocket travel booklet from the harbour: ferry-ticket stubs, HVV line strips
+   PICTURE harbour skyline at sunset (Elbphilharmonie, Michel, cranes, ship), as on the poster
+   COLOUR white ground, harbour navy ink, Hamburg red accent, sunset orange support, U3 yellow for lines
+   TYPE Playfair Display (poster lettering) + Source Sans 3
+   LAYOUT picture band on top, sticky section bar, then four sections; one column on phone, two on laptop */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#10233d,#eef2f7);--mut:light-dark(#53627a,#a9b6c8);--card:light-dark(#f3f6fa,#13233a);--line:light-dark(#d9e1ea,#24395a);--red:light-dark(#c8102e,#ff5a6e);--sun:light-dark(#e07a2e,#f39a52);--u3:#f6c400;--navy:#10233d;--bt:light-dark(#10233d,#c8102e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,6vw,44px)}
+h3{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(32px,5vw,60px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--sun) 20%,transparent);color:light-dark(#8a4210,#ffc48f);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--bt);color:#fff;border:2px solid var(--bt)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.lead{color:var(--mut);max-width:62ch;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:linear-gradient(#f4b76a,#e98a4a 55%,#c4583c);color:#fff;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(230px,42vw,400px)}
+.hero .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(18px,4vw,40px) max(16px,4vw)}
+.hero h1{font-size:clamp(46px,11vw,96px);font-weight:900;color:#10233d;letter-spacing:.02em}
+.hero p{margin:4px 0 0;font:700 clamp(17px,3vw,24px)/1.3 "Playfair Display",serif;color:#10233d;max-width:22ch}
+.ship{animation:sail 26s linear infinite alternate}
+@keyframes sail{from{transform:translateX(0)}to{transform:translateX(120px)}}
+</style>
+<header class="hero">
+  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a4a"/><stop offset="1" stop-color="#1d3b63"/></linearGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe0f2"/><stop offset="1" stop-color="#7d9bc0"/></linearGradient>
+      <g id="crane"><rect x="0" y="0" width="8" height="120" fill="#7a2a22"/><polygon points="-40,0 70,0 70,8 -40,8" fill="#7a2a22"/><line x1="4" y1="0" x2="60" y2="8" stroke="#7a2a22" stroke-width="3"/><rect x="-6" y="118" width="20" height="6" fill="#5a1d18"/></g>
+    </defs>
+    <circle cx="640" cy="250" r="70" fill="#ffe0a3" opacity=".9"/>
+    <g fill="#d27046" opacity=".7"><rect x="0" y="230" width="1200" height="40"/></g>
+    <g fill="#9c4a3a">
+      <rect x="90" y="190" width="70" height="80"/><rect x="170" y="210" width="60" height="60"/><rect x="250" y="200" width="80" height="70"/>
+      <rect x="200" y="120" width="22" height="150"/><polygon points="196,120 226,120 211,40" />
+    </g>
+    <use href="#crane" x="860" y="140"/><use href="#crane" x="960" y="160"/><use href="#crane" x="1060" y="130"/>
+    <g>
+      <rect x="430" y="190" width="300" height="85" fill="#8c3a2a"/>
+      <g fill="#a9452f"><rect x="430" y="200" width="300" height="4"/><rect x="430" y="215" width="300" height="4"/><rect x="430" y="230" width="300" height="4"/><rect x="430" y="245" width="300" height="4"/><rect x="430" y="260" width="300" height="4"/></g>
+      <path d="M430 190 L430 120 Q470 95 500 115 Q540 60 585 105 Q620 70 655 112 Q690 85 730 120 L730 190 Z" fill="url(#gl)"/>
+      <g stroke="#5f7ea6" stroke-width="1.2" opacity=".7"><line x1="430" y1="140" x2="730" y2="140"/><line x1="430" y1="160" x2="730" y2="160"/><line x1="430" y1="178" x2="730" y2="178"/></g>
+    </g>
+    <rect x="0" y="272" width="1200" height="128" fill="url(#w)"/>
+    <g fill="#ffe0a3" opacity=".55"><rect x="600" y="290" width="80" height="4"/><rect x="615" y="305" width="50" height="3"/><rect x="625" y="320" width="30" height="3"/></g>
+    <g class="ship">
+      <path d="M120 318 L330 318 L312 345 L140 345 Z" fill="#f4f6f9"/>
+      <rect x="160" y="300" width="140" height="18" fill="#ffffff"/><rect x="185" y="286" width="80" height="14" fill="#ffffff"/>
+      <rect x="140" y="336" width="172" height="5" fill="#c8102e"/>
+      <g fill="#1d3b63"><rect x="170" y="305" width="10" height="7"/><rect x="190" y="305" width="10" height="7"/><rect x="210" y="305" width="10" height="7"/><rect x="230" y="305" width="10" height="7"/><rect x="250" y="305" width="10" height="7"/><rect x="270" y="305" width="10" height="7"/></g>
+    </g>
+  </svg>
+  <div class="txt">
+    <h1>HAMBURG</h1>
+    <p>Euer Reisebegleiter · 15. – 17. Mai 2027</p>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:1 0 auto;text-align:center;padding:14px 14px;min-height:50px;font-weight:700;text-decoration:none;white-space:nowrap;border-bottom:4px solid transparent}
+.bar a.on{border-bottom-color:var(--u3)}
+.intro{background:var(--card)}
+.intro .wrap{display:grid;gap:14px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+.intro p{margin:0}
+.facts{display:grid;gap:8px;font-size:16px}
+.facts div{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
+.facts b{white-space:nowrap}
+@media(max-width:700px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="bar"><nav class="wrap" aria-label="Bereiche">
+  <a href="#museen">Museen</a><a href="#plan">Wochenendplan</a><a href="#wege">Wegweiser</a><a href="#infos">Infos</a>
+</nav></div>
+
+<section class="intro band">
+  <div class="wrap">
+    <p style="font-size:19px">Ihr zwei, drei Tage Hamburg: Kiez, Kunst, Musik und Hafen. Hier steht alles, was ihr unterwegs braucht. Einfach auf dem Handy öffnen und loslegen.</p>
+    <div class="facts">
+      <div><span>Wann</span><b>Sa 15. – Mo 17. Mai 2027</b></div>
+      <div><span>Hotel</span><b>ibis Alster Centrum <span class="tag">ohne Frühstück</span></b></div>
+      <div><span>Höhepunkt</span><b>Konzert in der Elbphilharmonie</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mus{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px}
+.mu{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mu .top{height:92px;position:relative}
+.mu .top svg{position:absolute;inset:0;width:100%;height:100%}
+.mu .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mu .what{color:var(--mut);margin:0}
+.mu dl{margin:4px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:16px}
+.mu dt{color:var(--mut)}.mu dd{margin:0}
+.mu .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.mu .act a{flex:1 1 130px}
+.tip{margin-top:20px;padding:14px 18px;border-left:5px solid var(--red);background:var(--card);border-radius:0 12px 12px 0}
+@media(max-width:700px){.mus{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="museen" class="band">
+  <div class="wrap">
+    <h2>Vier Museen. Eure Wahl.</h2>
+    <p class="lead">Sucht euch für Sonntag eins aus, oder zwei, wenn ihr Lust habt. Für Bildhauerei sind die ersten beiden die richtige Wahl.</p>
+    <div class="mus" id="musList"></div>
+    <p class="tip"><b>Unser Tipp für Sonntag:</b> Die Kunsthalle liegt nur 6 Gehminuten vom Hotel. Das Barlach Haus liegt draußen im Jenischpark an der Elbe: ein schöner Ausflug, dann aber rechtzeitig zurück sein für das Konzert um 18 Uhr.</p>
+  </div>
+</section>
+
+<style>
+.days{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.day{border-top:6px solid var(--c);background:var(--card);border-radius:0 0 18px 18px;padding:18px}
+.day h3{margin-bottom:2px}
+.day .sub{color:var(--mut);margin:0 0 12px;font-weight:600}
+.day ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.day li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px}
+.day time{font:700 19px/1.25 "Source Sans 3",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.day li p{margin:2px 0 0;color:var(--mut);font-size:16px}
+.day li.key b{color:var(--red)}
+@media(max-width:900px){.days{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="plan" class="band" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Euer Wochenendplan</h2>
+    <p class="lead">Die Uhrzeiten sind ein Vorschlag mit viel Luft. Nichts davon ist Pflicht. Was fest gebucht werden muss, ist rot markiert.</p>
+    <div class="days" id="days"></div>
+  </div>
+</section>
+
+<style>
+.legs{display:grid;gap:14px;margin-top:24px}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto;gap:16px;align-items:center;padding:16px 18px;border:2px solid var(--line);border-radius:18px}
+.leg .ft{font-weight:700;font-size:18px;line-height:1.3}
+.leg .ft span{display:block;color:var(--mut);font-weight:600;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{font-size:14px;font-weight:700;padding:3px 10px;border-radius:8px;white-space:nowrap;background:var(--line)}
+.chip.u{background:var(--u3);color:#10233d}
+.chip.t{background:var(--navy);color:#fff}
+.leg p{margin:0;font-size:16px}
+.leg .dur{font:700 22px/1 "Source Sans 3",sans-serif;white-space:nowrap;text-align:right}
+.leg .dur:empty{display:none}
+.leg .dur small{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-top:4px}
+.leg .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.leg .act a{min-height:44px}
+.hvv{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}
+.hvv div{background:var(--card);border-radius:14px;padding:14px 16px;font-size:16px}
+.hvv b{display:block;margin-bottom:4px}
+@media(max-width:760px){.leg{grid-template-columns:minmax(0,1fr) auto}.leg .how{grid-column:1/-1;order:3}.hvv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="wege" class="band">
+  <div class="wrap">
+    <h2>So kommt ihr hin</h2>
+    <p class="lead">Das Auto bleibt am besten das ganze Wochenende in der Hotelgarage. In der Stadt fast alles mit der gelben U3 oder zu Fuß. Jeder Weg hat einen Knopf, der Google Maps mit der Route öffnet.</p>
+    <div class="legs" id="legs"></div>
+    <div class="hvv">
+      <div><b>Fahrkarten</b>Am Automaten in jeder Station oder in der hvv-App. Für zwei Personen lohnt sich meist eine Tageskarte.</div>
+      <div><b>Die gelbe U3</b>Fährt im Ring durch die Innenstadt. Wichtig ist die Richtung: auf der Anzeige am Bahnsteig auf das Ziel achten.</div>
+      <div><b>Keine Lust mehr?</b>Ein Taxi ist in der Innenstadt schnell da. Die Nummer steht unten bei den Infos.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.info{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:24px}
+.box{background:var(--card);border-radius:18px;padding:18px}
+.box h3{margin-bottom:10px}
+.ct{list-style:none;margin:0;padding:0}
+.ct li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.ct li:last-child{border:0}
+.ct .n{font-weight:700}.ct .s{display:block;color:var(--mut);font-size:14px}
+.ct a{white-space:nowrap;font-weight:700;text-decoration:none;color:var(--red)}
+.chk li{align-items:center}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st.open{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.st.done{background:color-mix(in srgb,#1a8a4a 18%,transparent);color:light-dark(#156b3a,#7fe0a8)}
+.st.later{background:var(--line);color:var(--mut)}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="infos" class="band" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Alles Wichtige</h2>
+    <p class="lead">Adressen, Nummern und was schon gebucht ist. Antippen ruft an oder öffnet die Karte.</p>
+    <div class="info">
+      <div class="box" style="background:var(--bg)">
+        <h3>Telefon &amp; Adressen</h3>
+        <ul class="ct" id="contacts"></ul>
+      </div>
+      <div class="box" style="background:var(--bg)">
+        <h3>Tickets &amp; Reservierungen</h3>
+        <ul class="ct chk" id="bookings"></ul>
+        <p style="margin:14px 0 0;font-size:15px;color:var(--mut)">Notruf: <b>112</b> · Polizei: <b>110</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy);color:#fff;text-align:center;padding:36px 16px 44px}
+footer p{margin:0;font:700 clamp(22px,4vw,30px)/1.2 "Playfair Display",serif}
+footer small{display:block;margin-top:10px;opacity:.75;font-size:14px}
+</style>
+<footer>
+  <p>Wir wünschen euch eine unvergessliche Reise!</p>
+  <small>Öffnungszeiten und Preise ohne Gewähr. Bitte kurz vorher auf den Webseiten prüfen.</small>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HOTEL='ibis Hamburg Alster Centrum, Holzdamm 4, 20099 Hamburg';
+const maps=(to,from=HOTEL,mode='transit')=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+'&travelmode='+mode;
+
+const art={
+ frame:(c1,c2)=>`<rect width="400" height="92" fill="${c1}"/><rect x="0" y="62" width="400" height="30" fill="${c2}"/>`,
+ kh:`<rect width="400" height="92" fill="#c8102e"/><g fill="#8a0b20"><rect x="120" y="30" width="160" height="62"/><polygon points="110,30 290,30 200,8"/></g><g fill="#c8102e"><rect x="140" y="44" width="14" height="48"/><rect x="170" y="44" width="14" height="48"/><rect x="216" y="44" width="14" height="48"/><rect x="246" y="44" width="14" height="48"/></g>`,
+ bh:`<rect width="400" height="92" fill="#2f6b4f"/><g fill="#1f4a36"><circle cx="70" cy="60" r="38"/><circle cx="340" cy="56" r="44"/></g><rect x="150" y="38" width="110" height="54" fill="#eef1ec"/><rect x="150" y="38" width="110" height="8" fill="#c9d1c8"/><path d="M196 92 L196 62 Q205 48 214 62 L214 92 Z" fill="#2f6b4f"/>`,
+ mkg:`<rect width="400" height="92" fill="#1d3b63"/><g fill="#f6c400"><circle cx="110" cy="50" r="22"/></g><rect x="160" y="28" width="44" height="44" fill="#e07a2e" transform="rotate(12 182 50)"/><polygon points="260,72 300,22 340,72" fill="#eef2f7"/>`,
+ bk:`<rect width="400" height="92" fill="#e07a2e"/><g fill="#10233d"><rect x="90" y="20" width="70" height="52" rx="2"/><rect x="175" y="14" width="56" height="64" rx="2"/><rect x="246" y="26" width="76" height="44" rx="2"/></g><g fill="#f4b76a"><rect x="98" y="28" width="54" height="36"/><rect x="183" y="22" width="40" height="48"/><rect x="254" y="34" width="60" height="28"/></g>`
+};
+
+const MUS=[
+ {k:'kh',n:'Hamburger Kunsthalle',w:'Alte Meister bis Gegenwart, mit einer großen Sammlung an Skulpturen aus Stein, Bronze und Holz.',a:'Glockengießerwall 5',h:'Di–So 10–18 Uhr, Do bis 21 Uhr',f:'ca. 6 Min. zu Fuß',u:'https://www.hamburger-kunsthalle.de'},
+ {k:'bh',n:'Ernst Barlach Haus',w:'Ganz dem Bildhauer Ernst Barlach gewidmet, in einem stillen Haus im Jenischpark an der Elbe.',a:'Baron-Voght-Straße 50a',h:'Mo geschlossen, Zeiten auf der Website',f:'ca. 25 Min. mit dem Auto',u:'https://www.barlach-haus.de'},
+ {k:'mkg',n:'Museum für Kunst und Gewerbe',w:'Kunsthandwerk und Design: Materialien und Techniken aus 4.000 Jahren.',a:'Steintorplatz',h:'Di–So 10–18 Uhr, Do bis 21 Uhr',f:'ca. 10 Min. zu Fuß',u:'https://www.mkg-hamburg.de'},
+ {k:'bk',n:'Bucerius Kunst Forum',w:'Wechselnde große Ausstellungen, direkt am Rathaus.',a:'Alter Wall 12',h:'täglich 11–19 Uhr, Do bis 21 Uhr',f:'ca. 15 Min. zu Fuß',u:'https://www.buceriuskunstforum.de'}
+];
+document.getElementById('musList').innerHTML=MUS.map(m=>`<article class="mu"><div class="top"><svg viewBox="0 0 400 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[m.k]}</svg></div><div class="bd"><h3>${esc(m.n)}</h3><p class="what">${esc(m.w)}</p><dl><dt>Adresse</dt><dd>${esc(m.a)}</dd><dt>Geöffnet</dt><dd>${esc(m.h)}</dd><dt>Vom Hotel</dt><dd>${esc(m.f)}</dd></dl><div class="act"><a class="btn" href="${m.u}">Zur Website</a><a class="btn alt" href="${maps(m.n+', '+m.a+', Hamburg',HOTEL,m.k==='bh'?'driving':'walking')}">Route</a></div></div></article>`).join('');
+
+const DAYS=[
+ {c:'#c8102e',d:'Samstag, 15. Mai',s:'Ankommen, Portugal und Kiez',i:[
+  ['mittags','Ankommen im Hotel','Auto in die Garage, Gepäck abgeben. Zimmer gibt es ab 15 Uhr.'],
+  ['13:30','Kleiner Snack und Alster','Die Außenalster liegt fast vor der Hoteltür.'],
+  ['15:00','Check-in und ausruhen',''],
+  ['18:00','Abendessen im La Sepia','Portugiesische Fischküche am Neuen Pferdemarkt. Tisch reservieren!',1],
+  ['20:00','Reeperbahntour „Lust & Laster“','Treffpunkt U St. Pauli, Ausgang Millerntorplatz. Rund 2 Stunden, mit Kiezgetränk.',1],
+  ['ca. 22:30','Zurück ins Hotel','U3 ab St. Pauli oder Taxi.']]},
+ {c:'#e07a2e',d:'Sonntag, 16. Mai',s:'Kunst und Musik',i:[
+  ['10:30','Gemütlich brunchen','Ohne Hotelfrühstück, dafür in Ruhe rund um Alster oder St. Georg.'],
+  ['12:30','Museum eurer Wahl','Kunsthalle zu Fuß oder Barlach Haus im Jenischpark.'],
+  ['15:30','Pause im Hotel','Kurz ausruhen und umziehen.'],
+  ['17:00','Elbphilharmonie, Einlass','Vorher noch auf die Plaza mit Blick über den Hafen.'],
+  ['18:00','Konzert im Großen Saal','NDR Elbphilharmonie Orchester mit Christian Tetzlaff (Violine), Leitung Pablo Heras-Casado. Adámek, de Falla und Ravels „Boléro“.',1],
+  ['ca. 20:00','Ausklang','Ein Glas Wein in der HafenCity, dann mit der U3 zurück.']]},
+ {c:'#1d3b63',d:'Montag, 17. Mai',s:'Hafen und Heimfahrt',i:[
+  ['10:00','Check-out','Gepäck ins Auto, das Auto bleibt in der Hotelgarage. Kurz an der Rezeption fragen.'],
+  ['11:00','XXL-Hafenrundfahrt','2 Stunden mit Abicht ab Landungsbrücken. Am Kiosk Brücke 1 oben melden, dort erfahrt ihr das Schiff.',1],
+  ['13:15','Fischbrötchen am Hafen','Direkt an den Landungsbrücken.'],
+  ['14:00','Miniatur Wunderland','In der Speicherstadt, 15 Min. zu Fuß. Zeitfenster-Ticket vorher buchen.',1],
+  ['ca. 17:00','Heimfahrt','Mit der U3 zurück zum Hotel, Auto holen, gute Fahrt!']]}
+];
+document.getElementById('days').innerHTML=DAYS.map(d=>`<article class="day" style="--c:${d.c}"><h3>${d.d}</h3><p class="sub">${d.s}</p><ol>${d.i.map(([t,h,p,k])=>`<li class="${k?'key':''}"><time>${esc(t)}</time><div><b>${esc(h)}</b>${p?`<p>${esc(p)}</p>`:''}</div></li>`).join('')}</ol></article>`).join('');
+
+const LEGS=[
+ {f:'Hotel',t:'La Sepia',day:'Samstag',c:[['Fuß','5 Min.'],['U3','7 Stationen','u'],['Fuß','5 Min.']],p:'Zu Fuß zum U-Bahnhof Hauptbahnhof Süd, U3 bis Feldstraße, dann zum Neuen Pferdemarkt 16.',d:'ca. 25',to:'La Sepia, Neuer Pferdemarkt 16, Hamburg'},
+ {f:'La Sepia',t:'Reeperbahn-Treffpunkt',day:'Samstag',c:[['Fuß','ca. 15 Min.'],['U3','1 Station','u']],p:'Zu Fuß Richtung Millerntorplatz oder ab Feldstraße eine Station U3 bis St. Pauli. Ausgang Millerntorplatz / Reeperbahn.',d:'ca. 15',from:'La Sepia, Neuer Pferdemarkt 16, Hamburg',to:'U-Bahn St. Pauli, Millerntorplatz, Hamburg',mode:'walking'},
+ {f:'Reeperbahn',t:'Hotel',day:'Samstag spät',c:[['U3','6 Stationen','u'],['Taxi','ca. 15 Min.','t']],p:'U3 ab St. Pauli bis Hauptbahnhof Süd, dann 5 Min. zu Fuß. Oder bequem mit dem Taxi.',d:'ca. 20',from:'U-Bahn St. Pauli, Hamburg',to:HOTEL},
+ {f:'Hotel',t:'Kunsthalle',day:'Sonntag',c:[['Fuß','6 Min.']],p:'Am Hauptbahnhof vorbei Richtung Alster. Das MK&G liegt auf der anderen Seite des Bahnhofs.',d:'ca. 6',to:'Hamburger Kunsthalle, Glockengießerwall 5, Hamburg',mode:'walking'},
+ {f:'Hotel',t:'Ernst Barlach Haus',day:'Sonntag, falls gewählt',c:[['Auto','ca. 25 Min.','t']],p:'Mit dem Auto Richtung Elbchaussee, Parken am Jenischpark. Zurück ins Hotel rechtzeitig vor dem Konzert.',d:'ca. 25',to:'Ernst Barlach Haus, Baron-Voght-Straße 50a, Hamburg',mode:'driving'},
+ {f:'Hotel',t:'Elbphilharmonie',day:'Sonntag',c:[['U3','4 Stationen','u'],['Fuß','10 Min.']],p:'U3 ab Hauptbahnhof Süd bis Baumwall, dann am Wasser entlang zum Eingang am Platz der Deutschen Einheit.',d:'ca. 25',to:'Elbphilharmonie, Platz der Deutschen Einheit 1, Hamburg'},
+ {f:'Elbphilharmonie',t:'Hotel',day:'Sonntag Abend',c:[['U3','4 Stationen','u'],['Taxi','ca. 15 Min.','t']],p:'Zu Fuß zurück zum Baumwall, U3 bis Hauptbahnhof Süd. Taxis warten meist vor der Elbphilharmonie.',d:'ca. 25',from:'Elbphilharmonie, Platz der Deutschen Einheit 1, Hamburg',to:HOTEL},
+ {f:'Hotel',t:'Landungsbrücken, Brücke 1',day:'Montag',c:[['U3','5 Stationen','u'],['Fuß','3 Min.']],p:'U3 bis Landungsbrücken. Abicht-Kiosk an Brücke 1, oben auf der Promenade.',d:'ca. 20',to:'St. Pauli Landungsbrücken Brücke 1, Hamburg'},
+ {f:'Landungsbrücken',t:'Miniatur Wunderland',day:'Montag',c:[['Fuß','15 Min.']],p:'Am Wasser entlang Richtung Osten, am Baumwall über die Brücke in die Speicherstadt zum Kehrwieder.',d:'ca. 15',from:'St. Pauli Landungsbrücken, Hamburg',to:'Miniatur Wunderland, Kehrwieder 2, Hamburg',mode:'walking'},
+ {f:'Miniatur Wunderland',t:'Hotel',day:'Montag',c:[['Fuß','8 Min.'],['U3','4 Stationen','u']],p:'Zum Baumwall, U3 bis Hauptbahnhof Süd, dann 5 Min. zu Fuß zum Auto.',d:'ca. 20',from:'Miniatur Wunderland, Kehrwieder 2, Hamburg',to:HOTEL}
+];
+document.getElementById('legs').innerHTML=LEGS.map(l=>`<article class="leg"><div class="ft">${esc(l.f)} → ${esc(l.t)}<span>${esc(l.day)}</span></div><div class="how"><div class="chips">${l.c.map(([a,b,k])=>`<span class="chip ${k||''}">${esc(a)} · ${esc(b)}</span>`).join('')}</div><p>${esc(l.p)}</p></div><div class="dur">${esc(l.d)}<small>Minuten</small></div><div class="act"><a class="btn alt" href="${maps(l.to,l.from||HOTEL,l.mode||'transit')}">In Google Maps öffnen</a></div></article>`).join('');
+
+const CT=[
+ ['ibis Hamburg Alster Centrum','Holzdamm 4–12, 20099 · Check-in ab 15, Check-out bis 12 Uhr','040 248290'],
+ ['Elbphilharmonie','Platz der Deutschen Einheit 1 · Einlass 17 Uhr',''],
+ ['La Sepia','Neuer Pferdemarkt 16, Schanzenviertel','040 4322484'],
+ ['Miniatur Wunderland','Kehrwieder 2, 20457','040 3006800'],
+ ['Abicht Hafenrundfahrt','Landungsbrücken, Brücke 1','040 317822-0'],
+ ['Reeperbahntour','Treffpunkt U St. Pauli, Ausgang Millerntorplatz',''],
+ ['Hamburger Kunsthalle','Glockengießerwall 5','040 428131200'],
+ ['Museum für Kunst und Gewerbe','Steintorplatz','040 428134880'],
+ ['Ernst Barlach Haus','Baron-Voght-Straße 50a','040 826085'],
+ ['Taxi Hamburg','Hansa-Taxi','040 211211']
+];
+document.getElementById('contacts').innerHTML=CT.map(([n,s,t])=>`<li><div><span class="n">${esc(n)}</span><span class="s">${esc(s)}</span></div>${t?`<a href="tel:${t.replace(/[^0-9]/g,'').replace(/^0/,'+49')}">${esc(t)}</a>`:''}</li>`).join('');
+
+const BK=[
+ ['Hotel','15.–17. Mai, Doppelzimmer ohne Frühstück','open','offen'],
+ ['Elbphilharmonie','So 16. Mai, 18 Uhr, 2 Karten','open','offen'],
+ ['La Sepia','Sa 15. Mai, 18 Uhr, Tisch für 2','open','offen'],
+ ['Reeperbahntour','Sa 15. Mai, 20 Uhr','open','offen'],
+ ['Hafenrundfahrt XXL','Open Ticket, Mo 17. Mai','open','offen'],
+ ['Miniatur Wunderland','Mo 17. Mai, Zeitfenster ca. 14 Uhr','open','offen']
+];
+document.getElementById('bookings').innerHTML=BK.map(([n,s,c,l])=>`<li><div><span class="n">${esc(n)}</span><span class="s">${esc(s)}</span></div><span class="st ${c}">${esc(l)}</span></li>`).join('');
+
+const links=[...document.querySelectorAll('.bar a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>s&&io.observe(s));
+}
+</script>
+</body>
+</html>
